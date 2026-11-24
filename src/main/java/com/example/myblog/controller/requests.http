@@ -25,7 +25,26 @@ Content-Type: application/json
 }
 
 ###
-GET http://localhost:8080/messages
+GET http://localhost:8080/messages/1
+
 
 ###
 GET http://localhost:8080/messages?keyword= e
+
+### a
+POST http://localhost:8080/messages
+Content-Type: application/json
+
+{ "content": "第一条 hello, MyBlog" }
+
+### b
+POST http://localhost:8080/messages
+Content-Type: application/json
+
+{ "content": "第二条 from a night reader" }
+
+### c
+POST http://localhost:8080/messages
+Content-Type: application/json
+
+{ "content": "第三条 结构的味道" }

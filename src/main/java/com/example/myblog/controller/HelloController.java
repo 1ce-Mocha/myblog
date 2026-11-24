@@ -49,16 +49,24 @@ public class HelloController {
     }
 
     private final List<MessageRequest> messages = new ArrayList<>();
+    private long nextId = 1;
 
     @PostMapping("/messages")
     public MessageRequest create(@RequestBody MessageRequest request) {
+        request.id = nextId++;
         messages.add(request);
         return request;
     }
 
-    @GetMapping("/messages/{index}")
-    public MessageRequest getMessages(@PathVariable int index) {
-        return messages.get(index);
+    @GetMapping("/messages/{id}")
+    public MessageRequest getMessages(@PathVariable Long id) {
+        for (MessageRequest m : messages) {
+            if (id.equals(m.id)) {
+                return m;
+            }
+        }
+        return null;
+
     }
 
 
