@@ -1,10 +1,7 @@
 package com.example.myblog.controller;
 
-import com.example.myblog.model.BlogProfile;
-import com.example.myblog.model.MeResponse;
-import com.example.myblog.model.PersonalProfile;
+import com.example.myblog.model.*;
 import org.springframework.web.bind.annotation.*;
-import com.example.myblog.model.MessageRequest;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,52 +45,8 @@ public class HelloController {
         return profile;
     }
 
-    private final List<MessageRequest> messages = new ArrayList<>();
-    private long nextId = 1;
-
-    @PostMapping("/messages")
-    public MessageRequest create(@RequestBody MessageRequest request) {
-        request.id = nextId++;
-        messages.add(request);
-        return request;
-    }
-
-    @GetMapping("/messages/{id}")
-    public MessageRequest getMessages(@PathVariable Long id) {
-        for (MessageRequest m : messages) {
-            if (id.equals(m.id)) {
-                return m;
-            }
-        }
-        return null;
-
-    }
-
-
-    /*@GetMapping("/messages")
-    public MessageRequest getmessages() {
-        return messages.get(1);
-    }
-     */
-
-    /*@GetMapping("/messages")
-    public List<MessageRequest> list() {
-        return messages;
-
-    }
-    */
-
-    @GetMapping("/messages")
-    public List<MessageRequest> NewList(@RequestParam(required = false) String keyword) {
-        if (keyword == null) {
-            return messages;                 // 没带关键字：全部返回
-        }
-        List<MessageRequest> found = new ArrayList<>();
-        for (MessageRequest m : messages) {
-            if (m.content.contains(keyword)) {
-                found.add(m);
-            }
-        }
-        return found;
-    }
 }
+
+
+
+
