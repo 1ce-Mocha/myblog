@@ -1,5 +1,6 @@
 package com.example.myblog.service;
 
+import com.example.myblog.dto.PageResult;
 import com.example.myblog.model.Message;
 import com.example.myblog.model.MessageRequest;
 import com.example.myblog.repository.MessageRepository;
@@ -30,19 +31,16 @@ public class MessageService {
 
     }
 
-    public List<Message> list(String keyword) {
-        List<Message> all = repository.findAll();
-        if (keyword == null) {
-            return all;                 // 没带关键字：全部返回
-        }
-        List<Message> found = new ArrayList<>();
-        for (Message m : all) {
-            if (m.content.contains(keyword)) {
-                found.add(m);
-            }
-        }
-        return found;
+    /**
+     * 搜索 + 分页:keyword 为空就是纯翻页,有值就是"过滤后再翻页"。
+     * 过滤、切片、计数都在 MySQL 里,不再全查回来用 Java 筛。
+     */
+    public PageResult<Message> search(String keyword, long page, long size) {
+        var p = repository.search(keyword, page, size);
+        return new PageResult<>(p.getRecords(), p.getTotal(),
+                p.getCurrent(), p.getSize());
     }
+
     public Optional<Message> findById(Long id) {
         // 委托给 repository
         return repository.findById(id);

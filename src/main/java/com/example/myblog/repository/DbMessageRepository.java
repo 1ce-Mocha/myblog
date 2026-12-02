@@ -1,5 +1,7 @@
 package com.example.myblog.repository;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.myblog.mapper.MessageMapper;
 import com.example.myblog.model.Message;
 import org.springframework.stereotype.Repository;
@@ -31,4 +33,16 @@ public class DbMessageRepository implements MessageRepository {
     public Optional<Message> findById(Long id) {
         return Optional.ofNullable(messageMapper.selectById(id));
     }
+
+    @Override
+    public Page<Message> search(String keyword, long page, long size) {
+        LambdaQueryWrapper<Message> qw = new LambdaQueryWrapper<>();
+        if (keyword != null && !keyword.isBlank()) {
+            qw.like(Message::getContent, keyword);  // WHERE content LIKE ?
+        }
+        qw.orderByDesc(Message::getCreatedAt)       // 新的在前,窗口才稳定
+                .orderByDesc(Message::getId);             // 同一秒写入用 id 兜底
+        return messageMapper.selectPage(new Page<>(page, size), qw);
+    }
+
 }
